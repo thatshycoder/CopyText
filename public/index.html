@@ -1,220 +1,151 @@
 <!DOCTYPE html>
 <html lang="en">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<meta http-equiv="X-UA-Compatible" content="ie=edge" />
-		<title>CopyText | Instantly Copy and Paste Texts Across Multiple Devices Nearby</title>
-		<!-- Tags -->
-		<meta
-			name="description"
-			content="Instantly Copy and Paste Texts Across Multiple Devices Nearby | 100% Free. No Signup or Installation Required."
-		/>
-		<meta
-			name="keywords"
-			content="Text, Share, Copy, Paste, Transfer, Peer2Peer, P2P"
-		/>
-		<meta name="author" content="Shycoder" />
-		<meta property="og:title" content="CopyText" />
-		<meta property="og:type" content="article" />
-		<meta property="og:url" content="https://copytext.net/" />
-		<meta
-			property="og:author"
-			content="https://www.linkedin.com/in/itiel-kasumu"
-		/>
-		<meta name="twitter:author" content="@thatshycoder" />
-		<meta name="twitter:card" content="summary_large_image" />
-		<meta
-			name="twitter:description"
-			content="Instantly Copy and Paste Texts Across Multiple Devices Nearby | 100% Free. No Signup or Installation Required."
-		/>
-		<meta
-			name="og:description"
-			content="Instantly Copy and Paste Texts Across Multiple Devices Nearby | 100% Free. No Signup or Installation Required."
-		/>
-		<meta
-			name="twitter:image"
-			content="https://copytext.net/assets/images/copytext-banner.png"
-		/>
-		<meta
-			property="og:image"
-			content="https://copytext.net/assets/images/copytext-banner.png"
-		/>
-		<link rel="icon" sizes="96x96" href="./assets/images/favicon.png" />
-		<link rel="shortcut icon" href="./assets/images/favicon.png" />
-		<link href="./assets/style/bootstrap.min.css" rel="stylesheet" />
-		<link href="./assets/style/style.css" rel="stylesheet" />
-		<script src="/socket.io/socket.io.js"></script>
-	</head>
-	<body>
-		<div class="header">
-			<ul class="nav align-items-center justify-content-end">
-				<!--<li class="nav-item">
+
+<head>
+	<!-- Google tag (gtag.js) -->
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-WGCEH74EBE"></script>
+	<script>
+		window.dataLayer = window.dataLayer || [];
+		function gtag() { dataLayer.push(arguments); }
+		gtag('js', new Date());
+
+		gtag('config', 'G-WGCEH74EBE');
+	</script>
+	<meta name="google-site-verification" content="GwFah5ttg0YFFGE7w41QguyupT0EdHEgJTo8XEkIezI" />
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<meta http-equiv="X-UA-Compatible" content="ie=edge" />
+	<title>CopyText | Instantly Copy and Paste Texts Across Multiple Devices Nearby</title>
+	<!-- Tags -->
+	<meta name="description"
+		content="Instantly Copy and Paste Texts Across Multiple Devices Nearby | 100% Free. No Signup or Installation Required." />
+	<meta name="keywords" content="Text, Share, Copy, Paste, Transfer, Peer2Peer, P2P" />
+	<meta name="author" content="Spantus" />
+	<meta property="og:title" content="CopyText" />
+	<meta property="og:type" content="article" />
+	<meta property="og:url" content="https://copytext.net/" />
+	<meta property="og:author" content="https://spantus.com" />
+	<meta name="twitter:author" content="@spantusonline" />
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:description"
+		content="Instantly Copy and Paste Texts Across Multiple Devices Nearby | 100% Free. No Signup or Installation Required." />
+	<meta name="og:description"
+		content="Instantly Copy and Paste Texts Across Multiple Devices Nearby | 100% Free. No Signup or Installation Required." />
+	<meta name="twitter:image" content="https://copytext.net/assets/images/copytext-banner.png" />
+	<meta property="og:image" content="https://copytext.net/assets/images/copytext-banner.png" />
+	<link rel="icon" sizes="96x96" href="./assets/images/favicon.png" />
+	<link rel="shortcut icon" href="./assets/images/favicon.png" />
+	<link href="./assets/style/bootstrap.min.css" rel="stylesheet" />
+	<link href="./assets/style/style.css" rel="stylesheet" />
+	<script src="/socket.io/socket.io.js"></script>
+</head>
+
+<body>
+	<div class="header">
+		<ul class="nav align-items-center justify-content-end">
+			<li class="nav-item me-auto logo">
+				<a class="nav-link" href="/">
+					<img src="./assets/images/copytext-logo.png" alt="copytext logo" width="200" />
+				</a>
+			</li>
+			<!--<li class="nav-item">
 					<a class="nav-link" href="#" target="_blank">
 						<img src="./assets/images/moon.png" alt="copytext-moon-icon" width="30" />
 					</a>
 				</li>-->
-				<li class="nav-item">
-					<a
-						class="nav-link"
-						href="https://twitter.com/intent/tweet?text=Check%20out%20CopyText%20by%20@thatshycoder%0A&url=https://copytext.net&hashtags=CopyText"
-						target="_blank"
-					>
-						<img
-							src="./assets/images/twitter.png"
-							alt="copytext-twitter-icon"
-							width="30"
-						/>
-					</a>
-				</li>
-				<li class="nav-item">
-					<a
-						class="nav-link"
-						href="https://github.com/thatshycoder/CopyText"
-						target="_blank"
-					>
-						<img
-							src="./assets/images/github.png"
-							alt="copytext-github-icon"
-							width="30"
-						/>
-					</a>
-				</li>
-			</ul>
-		</div>
-		<div
-			class="container text-center d-flex align-items-center justify-content-center"
-			id="app"
-		>
-			<div class="content">
-				<div class="app-title">
-					<img
-						src="./assets/images/copytext-logo.png"
-						alt="copytext-logo"
-						width="260"
-					/>
-				</div>
-				<div class="text-center">
-					<div v-if="getAllDevices().length > 0">
-						<textarea
-							id="text-to-send"
-							class="form-control mb-5"
-							placeholder="Put the text to share with other devices here"
-							v-show="!clipboardApiAvailable() || !clipboardApiAvailableOnFirefox()"
-							rows="5"
-						>
+			<li class="nav-item">
+				<a class="nav-link" href="/about.html">
+					About
+				</a>
+			</li>
+			<li class="nav-item">
+				<a class="nav-link" href="/guide.html">
+					How to Use
+				</a>
+			</li>
+			<li class="nav-item">
+				<a class="nav-link"
+					href="https://twitter.com/intent/tweet?text=Check%20out%20CopyText%20by%20@spantusonline%0A&url=https://copytext.net&hashtags=CopyText,Spantus"
+					target="_blank">
+					Share
+				</a>
+			</li>
+		</ul>
+	</div>
+	<div class="container text-center d-flex align-items-center justify-content-center" id="app">
+		<div class="content">
+			<div class="text-center">
+				<div v-cloak v-if="getAllDevices().length > 0">
+					<textarea id="text-to-send" class="form-control mb-5"
+						placeholder="Put the text to share with other devices here"
+						v-show="!clipboardApiAvailable() || !clipboardApiAvailableOnFirefox()" rows="5">
 						</textarea>
-						<p class="mb-2">
-							<strong>Active Devices</strong>
-						</p>
-						<div class="row align-items-center justify-content-center">
-							<div
-								:class="getDevicesColClasses()"
-								v-for="(device, key) in getAllDevices()"
-								:key="key"
-							>
-								<div class="deviceInfo mt-4">
-									<div v-if="device.userAgent !==''" class="device-icon">
-										<img
-											v-if="device.userAgent.device.type == 'desktop'"
-											src="./assets/images/laptop.png"
-											alt="copytext-laptop-icon"
-											width="120"
-											@click="handlePasteBtn(device.username)"
-										/>
-										<img
-											v-else-if="device.userAgent.device.type == 'smartphone' || device.userAgent.device.type == 'mobile'"
-											src="./assets/images/mobile.png"
-											alt="copytext-mobile-icon"
-											width="120"
-											@click="handlePasteBtn(device.username)"
-										/>
-										<img
-											v-else-if="device.userAgent.device.type == 'tablet'"
-											src="./assets/images/tablet.png"
-											alt="copytext-tablet-icon"
-											width="120"
-											@click="handlePasteBtn(device.username)"
-										/>
-										<img
-											v-else
-											src="./assets/images/user.png"
-											alt="copytext-user-icon"
-											width="120"
-											@click="handlePasteBtn(device.username)"
-										/>
-									</div>
-									<div v-else class="device-icon">
-										<img
-											src="./assets/images/user.png"
-											alt="copytext-user-icon"
-											width="120"
-											@click="handlePasteBtn(device.username)"
-										/>
-									</div>
-									<h5 class="mt-2">{{ device.username }}</h5>
-									<span
-										v-if="device.userAgent !== '' && device.userAgent.client !== ''"
-										class="mt-2"
-										>{{ device.userAgent.client.name }}</span
-									>
+					<p class="mb-2">
+						<strong>Active Devices</strong>
+					</p>
+					<div class="row align-items-center justify-content-center">
+						<div :class="getDevicesColClasses()" v-for="(device, key) in getAllDevices()" :key="key">
+							<div class="deviceInfo mt-4">
+								<div v-if="device.userAgent !==''" class="device-icon">
+									<img v-if="device.userAgent.device.type == 'desktop'"
+										src="./assets/images/laptop.png" alt="copytext-laptop-icon" width="120"
+										@click="handlePasteBtn(device.username)" />
+									<img v-else-if="device.userAgent.device.type == 'smartphone' || device.userAgent.device.type == 'mobile'"
+										src="./assets/images/mobile.png" alt="copytext-mobile-icon" width="120"
+										@click="handlePasteBtn(device.username)" />
+									<img v-else-if="device.userAgent.device.type == 'tablet'"
+										src="./assets/images/tablet.png" alt="copytext-tablet-icon" width="120"
+										@click="handlePasteBtn(device.username)" />
+									<img v-else src="./assets/images/user.png" alt="copytext-user-icon" width="120"
+										@click="handlePasteBtn(device.username)" />
 								</div>
-								<button
-									id="pasteBtn"
-									class="btn btn-dark mt-2"
-									@click="handlePasteBtn(device.username)"
-									title="Paste clipboard texts on this device"
-								>
-									Paste Text
-								</button>
+								<div v-else class="device-icon">
+									<img src="./assets/images/user.png" alt="copytext-user-icon" width="120"
+										@click="handlePasteBtn(device.username)" />
+								</div>
+								<h5 class="mt-2">{{ device.username }}</h5>
+								<span v-if="device.userAgent !== '' && device.userAgent.client !== ''" class="mt-2">{{
+									device.userAgent.client.name }}</span>
 							</div>
+							<button id="pasteBtn" class="btn btn-dark mt-2" @click="handlePasteBtn(device.username)"
+								title="Paste clipboard texts on this device">
+								Paste Text
+							</button>
 						</div>
-						<div class="mt-5" v-show="copiedContent !== ''">
-							<strong class="text-brand">Texts From Other Devices</strong>
-							<div class="d-flex justify-content-end mt-2">
-								<button
-									id="clipboard-copy-btn"
-									class="btn btn-dark"
-									data-clipboard-target="#clipboard-content"
-									title="Copy texts to clipboard"
-								>
-									Copy
-								</button>
-							</div>
-							<textarea
-								class="form-control"
-								id="clipboard-content"
-								readonly
-								onfocus="this.select();"
-								rows="5"
-							>
+					</div>
+					<div class="mt-5" v-show="copiedContent !== ''">
+						<strong class="text-brand">Texts From Other Devices</strong>
+						<div class="d-flex justify-content-end mt-2">
+							<button id="clipboard-copy-btn" class="btn btn-dark"
+								data-clipboard-target="#clipboard-content" title="Copy texts to clipboard">
+								Copy
+							</button>
+						</div>
+						<textarea class="form-control" id="clipboard-content" readonly onfocus="this.select();"
+							rows="5">
 									{{ copiedContent }}
-								</textarea
-							>
-						</div>
+								</textarea>
 					</div>
-					<div v-else>
-						<p class="h4 mb-4">Open CopyText on other devices to share texts</p>
-						<img
-							src="./assets/images/loading.gif"
-							width="100"
-							alt="copytext-loading-icon"
-						/>
-					</div>
-					<div class="footer">
-						<div v-show="activeDevice !== ''">
-							<p>
-								<span class="text-default">You are known as </span>
-								<span class="text-danger">{{ activeDevice }}</span>
-							</p>
-							<p>You can be discovered by everyone on this network</p>
-						</div>
+				</div>
+				<div v-else>
+					<h1 class="h4 mb-4">Open CopyText on other devices to share texts</h1>
+					<img src="./assets/images/loading.gif" width="100" alt="copytext-loading-icon" />
+				</div>
+				<div class="footer">
+					<div v-show="activeDevice !== ''">
+						<p>
+							<span class="text-default">You are known as </span>
+							<span v-cloak class="text-danger">{{ activeDevice }}</span>
+						</p>
+						<p>You can be discovered by everyone on this network</p>
 					</div>
 				</div>
 			</div>
 		</div>
-		<script src="./scripts/vue.min.js"></script>
-		<script src="./scripts/clipboard.min.js"></script>
-		<script src="./scripts/index.js" type="module"></script>
-	</body>
+	</div>
+	<script src="./scripts/vue.min.js"></script>
+	<script src="./scripts/clipboard.min.js"></script>
+	<script src="./scripts/index.js" type="module"></script>
+</body>
+
 </html>

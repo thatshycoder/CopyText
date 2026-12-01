@@ -16,10 +16,3 @@ instantly Copy/Paste texts across multiples devices nearby.
 ## How To Use
 
 [See guide here](https://github.com/thatshycoder/CopyText/blob/master/guide.md)
-
-## Support CopyText
-
-CopyText is completely free. However, if you would like to donate to the continuous development/improvements, please send **Ethereum(BEP20)** to the following address: **0x919a93452ddf43727c1fbf4c8ea3537389300926**.
-
-
-Thank you so much for your support!
